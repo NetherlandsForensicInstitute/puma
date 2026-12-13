@@ -3,7 +3,8 @@ GOOGLE_MAPS_PACKAGE = 'com.google.android.apps.maps'
 # The close button of the card of a place and of the directions
 CARD_CLOSE_BUTTON = f'//android.widget.Button[@resource-id="{GOOGLE_MAPS_PACKAGE}:id/terra_navigation_header_close_button"]'
 
-HOME_SEARCH_BOX = '//android.widget.EditText[@content-desc="Search here"]'
+# The content description of the search box is its hint text, which differs between devices, so it is not used
+HOME_SEARCH_BOX = f'//android.widget.EditText[@resource-id="{GOOGLE_MAPS_PACKAGE}:id/search_omnibox_text_box"]'
 HOME_EXPLORE_TAB = f'//android.widget.FrameLayout[@resource-id="{GOOGLE_MAPS_PACKAGE}:id/explore_tab_strip_button"]'
 
 SEARCH_EDIT_TEXT = f'//android.widget.EditText[@resource-id="{GOOGLE_MAPS_PACKAGE}:id/search_omnibox_edit_text"]'
