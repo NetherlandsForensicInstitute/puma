@@ -61,7 +61,7 @@ class TelegramChatSettingsState(SimpleState, ContextualState):
         driver.click(CHAT_STATE_CONVERSATION_NAME.format(conversation=conversation))
 
 
-@supported_version("13.3.1")
+@supported_version("13.4.6")
 class Telegram(StateGraph):
     """
     A class representing a state graph for managing UI states and transitions in the Telegram Messenger application.
@@ -78,8 +78,7 @@ class Telegram(StateGraph):
     call_state = SimpleState([CALL_STATE_END_CALL_BUTTON, CALL_STATE_MUTE_BUTTON, CALL_STATE_SPEAKER_BUTTON],
                              parent_state=chat_state)
     send_media_state = SimpleState(
-        [SEND_MEDIA_STATE_INSTANT_CAMERA_BUTTON, SEND_MEDIA_STATE_GALLERY_BUTTON, SEND_MEDIA_STATE_FILE_BUTTON,
-         SEND_MEDIA_STATE_LOCATION_BUTTON],
+        [SEND_MEDIA_STATE_GALLERY_BUTTON, SEND_MEDIA_STATE_FILE_BUTTON, SEND_MEDIA_STATE_LOCATION_BUTTON],
         parent_state=chat_state)
     send_from_gallery_state = SimpleState(
         [SEND_FROM_GALLERY_STATE_BACK_BUTTON, SEND_FROM_GALLERY_FOLDER_PICKER,
@@ -93,9 +92,9 @@ class Telegram(StateGraph):
     conversations_state.to(chat_state, TeleGramChatState.go_to_chat)
     chat_state.to(call_state, compose_clicks([CHAT_STATE_CALL_BUTTON], name="press_call_button"))
     chat_state.to(chat_settings_state, TelegramChatSettingsState.open_chat_settings)
-    chat_state.to(send_media_state, compose_clicks([CHAT_STATE_MEDIA_BUTTON], name="press_attachment_button"))
+    chat_state.to(send_media_state, compose_clicks([CHAT_STATE_MEDIA_BUTTON], name="press_attachment_button", wait=1))
     send_media_state.to(send_from_gallery_state,
-                        compose_clicks([SEND_MEDIA_STATE_GALLERY_BUTTON], name='press_gallery_button'))
+                        compose_clicks([SEND_MEDIA_STATE_GALLERY_BUTTON], name='press_gallery_button', wait=1))
     conversations_state.to(new_message_state,
                            compose_clicks([CHAT_OVERVIEW_NEW_MESSAGE_BUTTON], name='press_new_message_button'))
 
@@ -175,10 +174,7 @@ class Telegram(StateGraph):
         if folder:
             self.driver.click(SEND_FROM_GALLERY_FOLDER_PICKER)
             if isinstance(folder, str):
-                logger.warning(
-                    f'Using OCR to click on media folder {folder}. OCR is unreliable, if possible use the folder index number!')
-                time.sleep(1)
-                self.driver.click_text_ocr(folder)
+                self.driver.click(SEND_FROM_GALLERY_FOLDER_BY_NAME.format(folder=folder))
             else:
                 self.driver.click(f'//android.widget.LinearLayout/android.view.View[{folder}]')
         # select picture/video
@@ -204,6 +200,7 @@ class Telegram(StateGraph):
         # send button
         self.driver.click('//android.widget.Button')
         self.gtl_logger.info(f'Pressed send button')
+        time.sleep(1)
 
     @action(chat_state, end_state=call_state)
     def start_call(self, conversation: str = None):
@@ -220,7 +217,9 @@ class Telegram(StateGraph):
         Answer when receiving a call via Telegram.
         """
         self.driver.open_notifications()
-        ANSWER_CALL_NOTIFICATION_BUTTON = '//android.widget.Button[lower-case(@content-desc)="answer"]'
+        # The answer button is the second action of the incoming call notification; its content-desc depends on the
+        # language of the device.
+        ANSWER_CALL_NOTIFICATION_BUTTON = '//android.widget.TextView[@text="Incoming call"]/ancestor::*[@resource-id="android:id/status_bar_latest_event_content"]//android.widget.Button[@resource-id="android:id/action0"][2]'
         if not self.driver.is_present(ANSWER_CALL_NOTIFICATION_BUTTON, implicit_wait=5):
             self.driver.back()
             raise PumaClickException('Tried to answer call, but couldn\'t find notification to answer any calls')
@@ -253,6 +252,7 @@ class Telegram(StateGraph):
         self.driver.click(SEND_MEDIA_STATE_LOCATION_BUTTON)
         self.driver.click(SEND_MEDIA_STATE_MY_LOCATION_BUTTON)
         self.driver.click(SEND_MEDIA_STATE_SEND_CURRENT_LOCATION_BUTTON)
+        time.sleep(1)  # the chat screen is validated directly after the action, wait for the sheet to close
 
     @action(send_media_state, end_state=chat_state)
     def send_live_location(self, conversation: str = None, duration_option: int | str = 1):
@@ -266,7 +266,8 @@ class Telegram(StateGraph):
         :param conversation: the conversation (group or 1 on 1) to send the message in. Not needed when already in a conversation.
         """
         self.driver.click(SEND_MEDIA_STATE_LOCATION_BUTTON)
-        if not self.driver.is_present(SEND_MEDIA_STATE_LIVE_LOCATION_BUTTON, implicit_wait=1):
+        # the map screen loads slowly, so wait for the button; it is only absent when live location is already shared
+        if not self.driver.is_present(SEND_MEDIA_STATE_LIVE_LOCATION_BUTTON, implicit_wait=5):
             self.gtl_logger.warning(f'Could not share live location, was live location already being shared?')
             self.driver.back()
             return
@@ -280,6 +281,7 @@ class Telegram(StateGraph):
                     f'Could not select option for live location sharing with name "{duration_option}". Is this option present in the UI?')
             self.driver.click(xpath)
         self.driver.click(SEND_MEDIA_STATE_LIVE_LOCATION_SHARE_BUTTON)
+        time.sleep(1)
 
     @action(chat_state)
     def stop_live_location_sharing(self, conversation: str = None):
@@ -293,6 +295,7 @@ class Telegram(StateGraph):
             return
         self.driver.click(CHAT_STATE_STOP_LIVE_LOCATION_SHARING_BUTTON)
         self.driver.click(CHAT_STATE_STOP_LIVE_LOCATION_CONFIRM_BUTTON)
+        time.sleep(1)
 
     @action(new_message_state, end_state=chat_state)
     def create_group(self, group_name: str, members: list[str] = [], auto_delete: int = None):

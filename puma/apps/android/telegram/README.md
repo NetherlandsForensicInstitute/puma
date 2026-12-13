@@ -55,8 +55,8 @@ phone.send_media_from_gallery(media_index=1, conversation='Bob')  # this picks t
 phone.send_media_from_gallery(media_index=[2,4,7])  # we can also send multiple files: the 2nd, 4th and 7th
 phone.send_media_from_gallery(media_index=2, caption='cool bird, huh?')  # captions are also supported
 phone.send_media_from_gallery(media_index=1, folder='screenshots')  # we can also choose media files from a specific folder
-# the above command uses OCR to recognize the folder name. Since this is not 100% reliable, you can also use an index
-# to open the nth folder. The index is 1-based
+# the folder name is matched case-insensitively against the start of the folder name in the Telegram dropdown.
+# You can also use an index to open the nth folder. The index is 1-based
 phone.send_media_from_gallery(media_index=1, folder=3)  # sends the first media file from the 3rd folder in the Telegram dropdown 
 ```
 Telegram also supports voice and video messages, which are audio or video clips recorded in the app:

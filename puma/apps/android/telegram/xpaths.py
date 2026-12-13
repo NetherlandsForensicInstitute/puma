@@ -23,7 +23,6 @@ CHAT_STATE_DELETE_AND_LEAVE_GROUP = '//android.widget.TextView[@text="Delete and
 CHAT_STATE_DELETE_AND_LEAVE_GROUP_FOR_ALL = '//android.widget.CheckBox[@text="Delete the group for all members"]'
 CHAT_STATE_DELETE_AND_LEAVE_GROUP_CONFIRM_BUTTON = '//android.widget.TextView[@text="Delete Group" or @text="Delete chat" or @text="Delete Chat"]'
 
-SEND_MEDIA_STATE_INSTANT_CAMERA_BUTTON = '//android.widget.FrameLayout[@content-desc="Instant camera"]/preceding-sibling::android.widget.FrameLayout[last()]'
 SEND_MEDIA_STATE_GALLERY_BUTTON = '//android.widget.TextView[@text="Gallery"]'
 SEND_MEDIA_STATE_FILE_BUTTON = '//android.widget.TextView[@text="File"]'
 SEND_MEDIA_STATE_LOCATION_BUTTON = '//android.widget.TextView[@text="Location"]'
@@ -35,9 +34,10 @@ SEND_MEDIA_STATE_LIVE_LOCATION_DURATION_OPTION_INDEX = '(//android.widget.RadioB
 SEND_MEDIA_STATE_LIVE_LOCATION_DURATION_OPTION_TEXT = '//android.widget.RadioButton/android.widget.TextView[contains(lower-case(@text), lower-case("{duration}"))]'
 SEND_MEDIA_STATE_LIVE_LOCATION_SHARE_BUTTON = '//android.widget.TextView[@text="Share"]'
 
-SEND_FROM_GALLERY_STATE_BACK_BUTTON = '//android.widget.ImageView[@content-desc="Go back"]'
+SEND_FROM_GALLERY_STATE_BACK_BUTTON = '//android.view.View[@content-desc="Go back"]'
 SEND_FROM_GALLERY_THREE_DOTS_BUTTON = '//android.widget.ImageButton[@content-desc="More options"]'
-SEND_FROM_GALLERY_FOLDER_PICKER = '//android.widget.ImageView[@content-desc="Go back"]/following-sibling::*[1][@text]'
+SEND_FROM_GALLERY_FOLDER_PICKER = '//android.view.View[@content-desc="Go back"]/preceding-sibling::android.widget.FrameLayout[1]/android.widget.TextView[@text]'
+SEND_FROM_GALLERY_FOLDER_BY_NAME = '//android.widget.LinearLayout/android.view.View[starts-with(lower-case(@content-desc), lower-case("{folder} "))]'
 SEND_FROM_GALLERY_MEDIA_SWITCH = '(//android.widget.Switch)[{index}]'
 
 CALL_STATE_END_CALL_BUTTON = '//android.widget.Button[@text="End Call"]'

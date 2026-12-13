@@ -1,3 +1,7 @@
+Version 7.2.0
+-------------
+355. Telegram: support newest version 13.4.6, recognize the new gallery picker, attachment menu and call screens, and pick gallery folders by name without OCR
+
 Version 7.1.0
 -------------
 348. Google Chrome, Open Camera, Slack: Bump supported versions to 157.0.8103.80, 1.56.2, and 26.11.30.0 after validation
