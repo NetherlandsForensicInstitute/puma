@@ -1,3 +1,7 @@
+Version 7.1.1
+-------------
+352. Google Maps: support newest version 26.49.00, and recognize the home screen by the resource id of the search box instead of its hint text
+
 Version 7.1.0
 -------------
 348. Google Chrome, Open Camera, Slack: Bump supported versions to 157.0.8103.80, 1.56.2, and 26.11.30.0 after validation

@@ -79,7 +79,7 @@ example implementations. Each version of Puma supports one version of each app, 
 |-----------------------------------------------------------------|----------|-----------------------|
 | [Google Camera](puma/apps/android/google_camera/google_camera.py) | Android  | 10.3.183.888945295.14 |
 | [Google Chrome](puma/apps/android/google_chrome/README.md)      | Android  | 157.0.8103.80         |
-| [Google Maps](puma/apps/android/google_maps/README.md)          | Android  | 26.47.00              |
+| [Google Maps](puma/apps/android/google_maps/README.md)          | Android  | 26.49.00              |
 | [Google Play Store](puma/apps/android/google_play_store/README.md) | Android  | 54.3.07-34            |
 | [Open Camera](puma/apps/android/open_camera/README.md)          | Android  | 1.56.2                |
 | [Settings](puma/apps/android/settings/README.md) (Google Pixel) | Android  | Android 16            |
