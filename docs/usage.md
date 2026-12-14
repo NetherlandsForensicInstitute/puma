@@ -56,7 +56,12 @@ app.send_message(conversation='Bob', message_text='Sorry for the spam :)', verif
 ```
 
 This will verify if the expected message has indeed been sent. If not, it will log this using the Ground Truth logger.
-It will not stop the execution of the following steps. For more information, see the [action](../puma/state_graph/action.py) documentation.
+A failed check after a normally returned action is logged and execution continues.
+
+If the action raises a click exception, Puma uses `verify_with` before deciding whether to retry. Use a check that can
+reliably tell whether this particular action took effect, since returning `False` permits one repeat. When completion is
+observed or verification is unavailable, Puma raises `UncertainActionOutcomeError` without repeating the action. Action
+authors can configure the retry policy on the [action decorator](../puma/state_graph/action.py).
 
 Congratulations, you just did a search query in Google Maps and/or sent a WhatsApp message without touching your phone!
 You can now explore what other functions are possible with Puma in [WhatsApp](../puma/apps/android/whatsapp/README.md), or
