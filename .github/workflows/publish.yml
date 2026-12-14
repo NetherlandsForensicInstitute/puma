@@ -44,3 +44,31 @@ jobs:
       run: |
         export PYTHONPATH=.
         python .github/scripts/publish_app_tags.py
+
+  bump-version:
+    # Pushes to main, so GitHub Actions needs to be a bypass actor in the ruleset of main
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: main
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - name: Start the next minor version on main
+      env:
+        RELEASED_VERSION: ${{ github.event.release.tag_name }}
+      run: |
+        new_version=$(python .github/scripts/bump_version.py "$RELEASED_VERSION")
+        if [ -z "$new_version" ]; then
+          echo "main already has a version other than $RELEASED_VERSION, so it is not bumped"
+          exit 0
+        fi
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git commit -am "Start version $new_version"
+        git push
