@@ -86,6 +86,8 @@ Process:
 - Keep the top version in `RELEASE_NOTES` equal to the version in `puma/version.py`. When that version has already
   been released, add a new version at the top and set the same version in `puma/version.py`. A version is released when
   it is a git tag.
+  After a release, the publish workflow starts the next minor version on `main` in both files. Change it by hand only
+  for a major or patch version.
 
 Code:
 

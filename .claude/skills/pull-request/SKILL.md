@@ -21,7 +21,8 @@ the user asks for it: each of these is visible to others.
    When a later commit changes the same issue, change its line instead of adding one.
 4. **Version.** The top version in `RELEASE_NOTES` equals `version` in `puma/version.py`. Released versions are git
    tags without a `v` (`git tag -l 6.1.0`). When the top version is already tagged, add a new version block at the
-   top and set the same version in `puma/version.py`.
+   top and set the same version in `puma/version.py`. After a release, the publish workflow does this on `main` for
+   the next minor version; set a major or patch version by hand.
 5. **Commits** start with the issue number: `330: TeleGuard: support newest version 4.0.12`. The body says why, when
    the title does not.
 6. **Tests.** `python -m unittest discover test` passes. Run what changed on a device with the supported app version.

@@ -1,6 +1,7 @@
 Version 7.1.1
 -------------
 355. Telegram: support newest version 13.4.6, recognize the new gallery picker, attachment menu and call screens, and pick gallery folders by name without OCR
+14. After a release, start the next minor version on main automatically
 334. Add agent skills for debugging, adding features, supporting new app versions and pull requests, and let explore-ui check which states of an app match the screen
 352. Google Maps: support newest version 26.49.00, and recognize the home screen by the resource id of the search box instead of its hint text
 
