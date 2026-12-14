@@ -57,7 +57,9 @@ def action(state: State, end_state: State = None):
     This decorator ensures that the application is in the specified state before executing
     the wrapped function. It is useful for performing actions within an app, such as sending
     a message, while ensuring the correct state. If a PumaClickException occurs during the
-    execution of the function, it attempts to recover the state and retry the function execution.
+    execution of the function without a verifier, it attempts to recover the state and retry.
+    When a verifier is supplied and the action raises, Puma propagates the original exception
+    without running the verifier, recovering the state, or retrying the action.
 
     An action can be verified by passing a function as a named argument with name 'verify_with'
     to the function which is decorated. If you pass a static method as the 'verify_with' function,
@@ -110,6 +112,8 @@ def action(state: State, end_state: State = None):
                     result = func(*args, **kwargs)
                 except:
                     gtl_logger.info(f"Failed to execute action '{func.__name__}'.")
+                    if verify_with is not None:
+                        raise
                     puma_ui_graph.recover_state(state)
                     puma_ui_graph.go_to_state(state, **arguments)
                     gtl_logger.info(f"Retrying action '{func.__name__}'")
