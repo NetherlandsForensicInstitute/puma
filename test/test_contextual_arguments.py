@@ -105,10 +105,7 @@ class TestContextualArguments(unittest.TestCase):
         self.application.send_message('first', conversation='Alice')
         self.application.failures_to_simulate = 1
 
-        self.application.send_message(
-            'second',
-            verify_with=lambda app, message_text: any(m == message_text for _, m in app.sent_messages),
-        )
+        self.application.send_message('second')
 
         self.assertEqual(['Alice', 'Alice'], go_to_chat_calls)
         self.assertEqual([('Alice', 'first'), ('Alice', 'second')], self.application.sent_messages)
@@ -127,10 +124,7 @@ class TestContextualArguments(unittest.TestCase):
         self.application.send_message('second', conversation='Bob')
         self.application.failures_to_simulate = 1
 
-        self.application.send_message(
-            'third',
-            verify_with=lambda app, message_text: any(m == message_text for _, m in app.sent_messages),
-        )
+        self.application.send_message('third')
 
         self.assertEqual(['Alice', 'Bob', 'Bob'], go_to_chat_calls)
         self.assertEqual([('Alice', 'first'), ('Bob', 'second'), ('Bob', 'third')], self.application.sent_messages)
