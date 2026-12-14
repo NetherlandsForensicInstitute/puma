@@ -1,6 +1,20 @@
-Version 6.1.0
+Version 7.1.1
 -------------
 334. Add agent skills for debugging, adding features, supporting new app versions and pull requests, and let explore-ui check which states of an app match the screen
+352. Google Maps: support newest version 26.49.00, and recognize the home screen by the resource id of the search box instead of its hint text
+
+Version 7.1.0
+-------------
+348. Google Chrome, Open Camera, Slack: Bump supported versions to 157.0.8103.80, 1.56.2, and 26.11.30.0 after validation
+343. WhatsApp: support newest version 2.26.45.99, with the new group info tabs and voice call screen
+344. Telegram: support newest version 13.3.1, recognize the new chat settings and edit group screens, and dismiss the contacts access pop-up
+342. Snapchat: support newest version 14.33.1.0, with both the old and the new snap editor
+339. Google Camera: support newest version 10.3.183.888945295.14
+338. Google Play Store: support newest version 54.3.07-34, and dismiss the 'Complete account setup' pop-up with Skip
+
+Version 7.0.0
+-------------
+336. Release version 7.0.0, as it contains breaking changes
 135. Google Maps: rewrite as StateGraph, support newest version 26.47.00, and add route location spoofing to the PumaDriver
 332. StateGraph: detect the platform of an app when its file is run directly
 330. TeleGuard: support newest version 4.0.12
