@@ -338,4 +338,3 @@ def _pictures_in_strip(page_source: str) -> list[tuple[int, int, str]]:
         return []
     return [(*(int(value) for value in re.findall(r'\d+', picture.get('bounds'))[::2]), picture.get('content-desc'))
             for picture in strip if (picture.get('content-desc') or '').startswith('Photo, ')]
-
