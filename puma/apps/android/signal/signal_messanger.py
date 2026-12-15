@@ -40,8 +40,8 @@ class Signal(StateGraph):
         self.driver.click(SEND_BUTTON)
 
 if __name__ == '__main__':
-    alice = Signal('32131JEHN38079')
-    bob = Signal('34281JEHN03866')
+    alice = Signal('udid1')
+    bob = Signal('udid2')
     alice.send_message('Hi Bob!', conversation='Bob')
     bob.send_message('Hi Alice!', conversation='alice')
     alice.send_message('how are you?')
