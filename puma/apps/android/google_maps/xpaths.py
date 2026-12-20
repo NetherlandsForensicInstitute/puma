@@ -1,3 +1,5 @@
+from collections.abc import Sequence
+
 GOOGLE_MAPS_PACKAGE = 'com.google.android.apps.maps'
 
 # The close button of the card of a place and of the directions
@@ -26,17 +28,31 @@ NAVIGATION_TIME_REMAINING = f'//android.widget.TextView[@resource-id="{GOOGLE_MA
 NAVIGATION_CLOSE_BUTTON = '//android.widget.ImageView[@content-desc="Close navigation"]'
 
 
-def transport_mode_button(mode: str) -> str:
+def _content_desc_starts_with(mode: str | Sequence[str]) -> tuple[str, bool]:
+    prefixes = (mode,) if isinstance(mode, str) else tuple(mode)
+    if not prefixes or not all(isinstance(prefix, str) and prefix for prefix in prefixes):
+        raise ValueError('mode must be a non-empty string or sequence of non-empty strings')
+    condition = ' or '.join(f'starts-with(@content-desc, "{prefix}")' for prefix in prefixes)
+    return condition, len(prefixes) > 1
+
+
+def transport_mode_button(mode: str | Sequence[str]) -> str:
     """
-    :param mode: The start of the content description of the transport mode, such as 'Driving mode'.
+    :param mode: The start of the content description of the transport mode, such as 'Driving mode',
+                 or a sequence of accepted prefixes (for example across en-US and en-GB locales).
     :return: The XPath of the button that selects the transport mode in the directions.
     """
-    return f'//android.widget.LinearLayout[starts-with(@content-desc, "{mode}")]'
+    condition, _ = _content_desc_starts_with(mode)
+    return f'//android.widget.LinearLayout[{condition}]'
 
 
-def selected_transport_mode_button(mode: str) -> str:
+def selected_transport_mode_button(mode: str | Sequence[str]) -> str:
     """
-    :param mode: The start of the content description of the transport mode, such as 'Driving mode'.
+    :param mode: The start of the content description of the transport mode, such as 'Driving mode',
+                 or a sequence of accepted prefixes (for example across en-US and en-GB locales).
     :return: The XPath of the button of the transport mode, if that transport mode is selected.
     """
-    return f'//android.widget.LinearLayout[starts-with(@content-desc, "{mode}") and @selected="true"]'
+    condition, is_multiple = _content_desc_starts_with(mode)
+    if is_multiple:
+        condition = f'({condition})'
+    return f'//android.widget.LinearLayout[{condition} and @selected="true"]'
