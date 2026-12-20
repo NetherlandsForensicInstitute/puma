@@ -1,5 +1,6 @@
 Version 7.1.1
 -------------
+361. Google Maps: match both "Bicycling mode" (en-US) and "Cycling mode" (en-GB) when selecting bicycle directions
 355. Telegram: support newest version 13.4.6, recognize the new gallery picker, attachment menu and call screens, and pick gallery folders by name without OCR
 14. After a release, start the next minor version on main automatically
 334. Add agent skills for debugging, adding features, supporting new app versions and pull requests, and let explore-ui check which states of an app match the screen
