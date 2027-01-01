@@ -10,18 +10,12 @@ from puma.state_graph.state_graph import StateGraph
 
 class TransportType(Enum):
     """
-    The types of transport Google Maps can navigate with. The value is the start of the content description of the
-    button that selects it.
+    The types of transport Google Maps can navigate with. Each value contains the possible prefixes
+    of the content description of the button that selects it.
     """
-    CAR = 'Driving mode'
-    BIKE = 'Bicycling mode'
+    CAR = ('Driving mode',)
+    BIKE = ('Bicycling mode', 'Cycling mode')
 
-
-# Content description prefixes used across English locales (e.g. en-US vs en-GB)
-TRANSPORT_MODE_PREFIXES: dict[TransportType, tuple[str, ...]] = {
-    TransportType.CAR: ('Driving mode',),
-    TransportType.BIKE: ('Bicycling mode', 'Cycling mode'),
-}
 
 # The routing profiles used by the route simulator for each transport type
 ROUTE_TRANSPORT_MODES = {
@@ -72,9 +66,8 @@ def _open_directions(driver: PumaDriver, search_string: str, transport_type: Tra
     driver.click(PLACE_DIRECTIONS_BUTTON)
     driver.wait_until_present(DIRECTIONS_DRIVING_MODE, timeout=10)
     driver.gtl_logger.info(f'Selecting transport type {transport_type.name}')
-    mode_prefixes = TRANSPORT_MODE_PREFIXES[transport_type]
-    driver.click(transport_mode_button(mode_prefixes))
-    driver.wait_until_present(selected_transport_mode_button(mode_prefixes), timeout=5)
+    driver.click(transport_mode_button(transport_type.value))
+    driver.wait_until_present(selected_transport_mode_button(transport_type.value), timeout=5)
 
 
 @supported_version("26.49.00")
