@@ -10,11 +10,11 @@ from puma.state_graph.state_graph import StateGraph
 
 class TransportType(Enum):
     """
-    The types of transport Google Maps can navigate with. The value is the start of the content description of the
-    button that selects it.
+    The types of transport Google Maps can navigate with. Each value contains the possible prefixes
+    of the content description of the button that selects it.
     """
-    CAR = 'Driving mode'
-    BIKE = 'Bicycling mode'
+    CAR = ('Driving mode',)
+    BIKE = ('Bicycling mode', 'Cycling mode')
 
 
 # The routing profiles used by the route simulator for each transport type
